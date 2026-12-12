@@ -22,17 +22,17 @@ A competitive swimming race telemetry, biomechanical pacing, and benchmark evalu
 ## Mathematical Models
 
 ### 1. World Aquatics (FINA) & SFI Points Formula
-Uses the official cubic performance curve anchored to World Aquatics Base Times (\(B_{\text{FINA}}\)) or SFI National Records (\(NR_{\text{SFI}}\)) for a given race time T (in seconds):
+Uses the official cubic performance curve anchored to World Aquatics Base Times ($B_{\text{FINA}}$) or SFI National Records ($NR_{\text{SFI}}$) for a given race time $T$ (in seconds):
 
-\[\text{Points} = \left\lfloor 1000 \times \left(\frac{B}{T}\right)^3 \right\rfloor\]
+$$\text{Points} = \left\lfloor 1000 \times \left(\frac{B}{T}\right)^3 \right\rfloor$$
 
 ### 2. Dive-Adjusted Pacing Distribution
-To generate realistic 50m split targets, the pacing engine isolates the block-start and underwater breakout advantage (\(\Delta_{\text{dive}} \approx 1.8\text{s}\) in LCM, 2.1s in SCM) on the opening 50m before distributing remaining lap deltas across **Even**, **Negative**, or **Aggressive Front-Half** strategies.
+To generate realistic 50m split targets, the pacing engine isolates the block-start and underwater breakout advantage ($\Delta_{\text{dive}} \approx 1.8\text{s}$ in LCM, $2.1\text{s}$ in SCM) on the opening 50m before distributing remaining lap deltas across **Even**, **Negative**, or **Aggressive Front-Half** strategies.
 
 ### 3. Propulsion Efficiency Metrics
-- **Distance Per Stroke (DPS):** \(\frac{50 - d_{\text{underwater}}}{\text{Stroke Count}}\)
-- **Stroke Rate (SR):** \(\frac{\text{Stroke Count}}{t_{\text{lap}}} \times 60\)
-- **Stroke Index (SI):** v × DPS
+- **Distance Per Stroke (DPS):** $\frac{50 - d_{\text{underwater}}}{\text{Stroke Count}}$
+- **Stroke Rate (SR):** $\frac{\text{Stroke Count}}{t_{\text{lap}}} \times 60$
+- **Stroke Index (SI):** $v \times \text{DPS}$
 
 ---
 
